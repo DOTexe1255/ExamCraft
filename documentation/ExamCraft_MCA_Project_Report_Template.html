@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExamCraft — MCA Project Report</title>
+<style>
+ @page { size: A4; margin: 1in 1in 1in 1.25in; }
+ body { font-family: "Times New Roman", serif; font-size: 11pt; line-height: 1.5; text-align: justify; color:#000; }
+ h1 { font-size: 16pt; text-align:center; text-transform:uppercase; margin: 0 0 24pt; page-break-after:avoid; }
+ h2 { font-size: 14pt; margin:18pt 0 10pt; page-break-after:avoid; }
+ h3 { font-size: 12pt; margin:14pt 0 7pt; page-break-after:avoid; }
+ p { margin: 0 0 8pt; } ol,ul { margin-top:0; } li { margin-bottom:4pt; }
+ table { width:100%; border-collapse:collapse; margin: 9pt 0 12pt; } th,td { border:1px solid #000; padding:5pt; vertical-align:top; } th { text-align:center; }
+ .cover { text-align:center; page-break-after:always; padding-top: 1.0in; } .cover h1 { margin-top:32pt; }
+ .page { page-break-before:always; } .center {text-align:center;} .right{text-align:right;} .placeholder { color:#a00000; font-weight:bold; background:#fff3cd; padding:1pt 3pt; }
+ .note { border:1px solid #666; background:#f2f2f2; padding:8pt; font-size:10pt; } .signature { margin-top:45pt; text-align:right; }
+ .toc td { border:0; padding:2pt; } figure{text-align:center; margin:14pt 0;} figure img{max-width:100%; max-height:7.5in;} figcaption {font-size:10pt; margin-top:4pt;}
+ .small {font-size:10pt;} pre{font-family:"Courier New",monospace;font-size:9pt;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p><b>PROJECT TITLE</b></p>
+  <h1>EXAMCRAFT: ONLINE EXAMINATION MANAGEMENT SYSTEM</h1>
+  <p>A Dissertation submitted in partial fulfillment of the requirements for the award of degree of</p>
+  <p><b>MASTER OF COMPUTER APPLICATIONS</b></p>
+  <p>of</p><p><b>Chhattisgarh Swami Vivekanand Technical University, Bhilai</b></p>
+  <p style="margin-top:32pt">By</p>
+  <p><b class="placeholder">[STUDENT NAME]</b><br>(Enrolment No.: <b class="placeholder">[ENROLMENT NUMBER]</b>)</p>
+  <p style="margin-top:26pt"><span class="placeholder">[INSERT COLLEGE LOGO HERE]</span></p>
+  <p style="margin-top:30pt">Under the Guidance of</p>
+  <p><b class="placeholder">[GUIDE NAME]</b><br><span class="placeholder">[GUIDE DESIGNATION]</span></p>
+  <p style="margin-top:42pt">Department of Computer Applications<br><b class="placeholder">[COLLEGE / INSTITUTE NAME]</b><br><span class="placeholder">[FULL COLLEGE ADDRESS WITH PIN CODE]</span><br>Session: <b class="placeholder">[2026–2027 / APPLICABLE SESSION]</b></p>
+</section>
+
+<section class="cover">
+  <h1>EXAMCRAFT: ONLINE EXAMINATION MANAGEMENT SYSTEM</h1>
+  <p>A Dissertation submitted in partial fulfillment of the requirements for the award of degree of</p>
+  <p><b>MASTER OF COMPUTER APPLICATIONS</b></p>
+  <p>of</p><p><b>Chhattisgarh Swami Vivekanand Technical University, Bhilai</b></p>
+  <p style="margin-top:32pt">By</p>
+  <p><b class="placeholder">[STUDENT NAME]</b><br>(Enrolment No.: <b class="placeholder">[ENROLMENT NUMBER]</b>)</p>
+  <p style="margin-top:26pt"><span class="placeholder">[INSERT COLLEGE LOGO HERE]</span></p>
+  <p style="margin-top:30pt">Under the Guidance of</p>
+  <p><b class="placeholder">[GUIDE NAME]</b><br><span class="placeholder">[GUIDE DESIGNATION]</span></p>
+  <p style="margin-top:42pt">Department of Computer Applications<br><b class="placeholder">[COLLEGE / INSTITUTE NAME]</b><br><span class="placeholder">[FULL COLLEGE ADDRESS WITH PIN CODE]</span><br>Session: <b class="placeholder">[2026–2027 / APPLICABLE SESSION]</b></p>
+</section>
+
+<section class="page">
+<h1>DECLARATION</h1>
+<p>I, <span class="placeholder">[STUDENT NAME]</span>, student of MCA <span class="placeholder">[SEMESTER]</span>, <span class="placeholder">[COLLEGE NAME]</span>, bearing Enrolment Number <span class="placeholder">[ENROLMENT NUMBER]</span>, hereby declare that the project entitled <b>“ExamCraft: Online Examination Management System”</b> has been carried out by me under the supervision of <span class="placeholder">[GUIDE NAME AND DESIGNATION]</span>. It is submitted in partial fulfillment of the requirements for the award of the degree of Master of Computer Applications by Chhattisgarh Swami Vivekanand Technical University during the academic session <span class="placeholder">[SESSION]</span>. This report has not been submitted to any other organization or university for the award of any degree.</p>
+<p class="signature">Signature: ____________________<br>Name: <span class="placeholder">[STUDENT NAME]</span><br>University Roll No.: <span class="placeholder">[ROLL NUMBER]</span><br>Date: <span class="placeholder">[DATE]</span></p>
+</section>
+
+<section class="page">
+<h1>FORWARDING CERTIFICATE</h1>
+<p>This is to certify that <span class="placeholder">[STUDENT NAME]</span>, a bona fide student of Master of Computer Applications at <span class="placeholder">[COLLEGE NAME]</span>, has carried out the project work entitled <b>“ExamCraft: Online Examination Management System”</b> during the <span class="placeholder">[SEMESTER / SESSION]</span> as a part of the curriculum for obtaining the MCA degree from Chhattisgarh Swami Vivekanand Technical University, Bhilai (C.G.).</p>
+<p>The dissertation is hereby forwarded for evaluation for the purpose for which it has been submitted.</p>
+<table style="margin-top:65pt"><tr><td style="border:0;text-align:center">Project Coordinator (MCA)<br><span class="placeholder">[NAME &amp; SIGNATURE]</span></td><td style="border:0;text-align:center">Head of Department (MCA)<br><span class="placeholder">[NAME &amp; SIGNATURE]</span></td></tr></table>
+</section>
+
+<section class="page">
+<h1>CERTIFICATE OF APPROVAL</h1>
+<p>This is to certify that the project entitled <b>“ExamCraft: Online Examination Management System”</b>, carried out by <span class="placeholder">[STUDENT NAME]</span>, a student of fourth semester MCA at <span class="placeholder">[COLLEGE NAME]</span>, is approved after proper examination and evaluation as creditable work for partial fulfillment of the requirements for the award of the degree of Master of Computer Applications from Chhattisgarh Swami Vivekanand Technical University, Bhilai (C.G.).</p>
+<table style="margin-top:90pt"><tr><td style="border:0;text-align:center">Internal Examiner<br><br>Name: <span class="placeholder">[NAME]</span><br>Signature: __________</td><td style="border:0;text-align:center">External Examiner<br><br>Name: <span class="placeholder">[NAME]</span><br>Signature: __________</td></tr></table>
+</section>
+
+<section class="page">
+<h1>ACKNOWLEDGEMENT</h1>
+<p>I express my sincere gratitude to my project guide, <span class="placeholder">[GUIDE NAME]</span>, for invaluable guidance, encouragement, and support throughout the development of this project. Their constructive suggestions helped shape the work reported here.</p>
+<p>I am thankful to the Head of the Department, the Project Coordinator, faculty members, and management of <span class="placeholder">[COLLEGE NAME]</span> for providing the facilities and academic environment needed to complete this work. I also thank my parents, friends, and everyone who directly or indirectly supported this project.</p>
+<p class="signature"><span class="placeholder">[STUDENT NAME]</span><br>Roll No.: <span class="placeholder">[ROLL NUMBER]</span><br>Enrolment No.: <span class="placeholder">[ENROLMENT NUMBER]</span></p>
+</section>
+
+<section class="page">
+<h1>ABSTRACT</h1>
+<p>ExamCraft is a web-based online examination management system designed for educational institutions. The application organizes examination work through three role-based interfaces: Institute Administrator, Department Administrator/Teacher, and Student. Institute administrators can establish the institute structure and manage departments; department administrators can manage students, create examinations, prepare reusable question banks, assign candidates, and monitor examinations; students can view assigned examinations, read instructions, attempt questions, and submit their responses.</p>
+<p>The system uses a React and Vite single-page frontend, a Node.js and Express backend, and MySQL for persistent storage. Authentication is implemented through JSON Web Tokens stored in HttpOnly cookies, with role- and institute/department-scoped authorization on protected operations. The data model covers institutes, departments, users, examinations, questions, assignments, attempts, answers, question-bank groups, and activity logs. The examination workspace includes timed delivery, answer saving, question navigation, coding-question support, and monitoring-related data fields.</p>
+<p>ExamCraft aims to reduce manual examination administration, centralize examination records, and provide a structured digital workflow. The report documents the requirements, system design, implementation structure, test cases, and planned enhancements of the project.</p>
+<p><b>Keywords:</b> Online Examination, Role-Based Access Control, React, Express, MySQL, JWT, Question Bank.</p>
+</section>
+
+<section class="page">
+<h1>TABLE OF CONTENTS</h1>
+<table class="toc"><tr><td>Declaration</td><td class="right">i</td></tr><tr><td>Forwarding Certificate</td><td class="right">ii</td></tr><tr><td>Certificate of Approval</td><td class="right">iii</td></tr><tr><td>Acknowledgement</td><td class="right">iv</td></tr><tr><td>Abstract</td><td class="right">v</td></tr><tr><td>Chapter 1: Introduction</td><td class="right">1</td></tr><tr><td>Chapter 2: System Study</td><td class="right">4</td></tr><tr><td>Chapter 3: Software Requirements Specification</td><td class="right">8</td></tr><tr><td>Chapter 4: System Design</td><td class="right">13</td></tr><tr><td>Chapter 5: Implementation and Screenshots</td><td class="right">20</td></tr><tr><td>Chapter 6: Software Testing</td><td class="right">24</td></tr><tr><td>Chapter 7: Conclusion</td><td class="right">27</td></tr><tr><td>Chapter 8: Future Enhancements</td><td class="right">28</td></tr><tr><td>References</td><td class="right">29</td></tr><tr><td>Appendix A: User Manual</td><td class="right">30</td></tr></table>
+<div class="note"><b>Before final submission:</b> update this generated table of contents in Word after applying heading styles and inserting final screenshots. Replace all yellow/red <span class="placeholder">[PLACEHOLDERS]</span>.</div>
+</section>
+
+<section class="page"><h1>CHAPTER 1: INTRODUCTION</h1>
+<h2>1.1 Project Description</h2><p>Examinations are a core academic process, yet their administration commonly requires coordination among institute staff, departments, teachers, and students. Manual or disconnected workflows make it difficult to manage candidate lists, examination schedules, question sets, submissions, and records consistently. ExamCraft provides a centralized web application for this workflow.</p>
+<p>The implemented repository is structured as a React frontend and an Express API backed by MySQL. The application supports an institute → department → student hierarchy. It provides dashboards appropriate to each role and an exam workspace for assigned students. The scope of this project is online examination administration and delivery; it is not a replacement for a university ERP or a fully certified remote-proctoring service.</p>
+<h2>1.2 Problem Statement</h2><p>Educational institutions need a secure and organized way to create, schedule, conduct, and track online examinations. A system is required that restricts access by role, keeps examination data in a central database, assigns candidates to examinations, records answers during an attempt, and helps staff monitor examination activity.</p>
+<h2>1.3 Objectives</h2><ol><li>Provide separate role-based interfaces for institute administrators, department administrators/teachers, and students.</li><li>Enable departments to create examinations, define question content, and assign students.</li><li>Provide students with instructions, timed question navigation, answer saving, and submission.</li><li>Maintain examination, attempt, answer, and activity records in a relational database.</li><li>Provide a foundation for monitoring, reports, reusable question banks, and coding questions.</li></ol>
+<h2>1.4 Organization / Company Profile</h2><p><span class="placeholder">[Write 1–2 pages here only if your work was completed at a company/internship. Include organization name, domain, services, location, mentor, and project period. If this is a college project, replace this section with “Project Development Environment” and mention college lab / team environment.]</span></p>
+</section>
+
+<section class="page"><h1>CHAPTER 2: SYSTEM STUDY</h1>
+<h2>2.1 Existing System</h2><p>In a conventional workflow, examination details, candidate lists, question papers, and result sheets may be maintained in separate files or handled manually. This increases repeated data entry and makes it difficult to maintain a common view of student eligibility, schedules, submissions, and records. Authentication and access control can also be inconsistent when different tools are used for each activity.</p>
+<h2>2.2 Proposed System</h2><p>ExamCraft centralizes the examination workflow. Institute administrators manage institute-level structure; department administrators manage students and examinations in their own department; and students receive an examination interface for assigned examinations. The proposed system stores the operational data in MySQL and exposes it through authenticated REST APIs to a browser-based frontend.</p>
+<table><tr><th>Aspect</th><th>Existing / Manual Approach</th><th>ExamCraft Proposed Approach</th></tr><tr><td>Access</td><td>Separate files or tools; limited traceability</td><td>Role-based login and protected routes</td></tr><tr><td>Exam preparation</td><td>Manual question-paper handling</td><td>Exam authoring, question-bank groups, student assignments</td></tr><tr><td>Attempt record</td><td>Physical or disconnected records</td><td>Attempts and answers stored in database</td></tr><tr><td>Monitoring</td><td>Manual observation</td><td>Live-monitoring and activity-log data model / interface support</td></tr></table>
+<h2>2.3 Feasibility Study</h2><h3>Technical Feasibility</h3><p>The solution uses widely adopted web technologies: React, Node.js, Express, and MySQL. It can be developed and run on standard systems with Node.js and a MySQL server.</p><h3>Operational Feasibility</h3><p>The three dashboards reflect the responsibilities of staff and students. Browser access reduces installation requirements for end users. Training is still required for administrators and invigilators before a live examination.</p><h3>Economic Feasibility</h3><p>The selected core technologies are open source. Costs primarily concern deployment infrastructure, backups, support, and any future proctoring, notification, or hosting services.</p>
+<h2>2.4 Tools and Technologies Used</h2><table><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr><tr><td>Frontend</td><td>React 19, Vite, React Router, Tailwind CSS</td><td>Single-page user interface and routing</td></tr><tr><td>Backend</td><td>Node.js, Express 5</td><td>REST API and business logic</td></tr><tr><td>Database</td><td>MySQL, mysql2</td><td>Persistent relational storage</td></tr><tr><td>Security</td><td>JWT, bcrypt, HttpOnly cookies, Joi</td><td>Authentication, password hashing, validation</td></tr><tr><td>Development</td><td>npm, Docker / Docker Compose, ESLint</td><td>Package management, containers, code quality</td></tr></table>
+<h2>2.5 Hardware and Software Requirements</h2><p><b>Development:</b> Windows/Linux/macOS, Node.js LTS, npm, MySQL 8.x or compatible, modern browser, and an IDE such as VS Code. <b>Suggested baseline:</b> dual-core processor, 4 GB RAM, and stable network access. <b>Deployment:</b> a server sized after load testing, HTTPS, database backup storage, and supported browsers (Chrome, Edge, or Firefox).</p>
+</section>
+
+<section class="page"><h1>CHAPTER 3: SOFTWARE REQUIREMENTS SPECIFICATION</h1>
+<h2>3.1 Users</h2><table><tr><th>User</th><th>Responsibilities</th></tr><tr><td>Institute Administrator</td><td>Creates/manages institute structure, departments, department administrators, dashboard information, settings, and institute-level reports.</td></tr><tr><td>Department Administrator / Teacher</td><td>Manages students, creates and edits examinations, manages question banks, assigns candidates, monitors attempts, and accesses department reports.</td></tr><tr><td>Student</td><td>Logs in, views assigned examinations, reads instructions, starts an attempt, answers questions, and submits the examination.</td></tr></table>
+<h2>3.2 Functional Requirements</h2><ol><li>The system shall authenticate users and determine their authorized role.</li><li>The system shall allow institute administrators to manage institute and department information.</li><li>The system shall allow department administrators to add and manage students in their department.</li><li>The system shall allow authorized department users to create, configure, save, and update examinations.</li><li>The system shall support question content and reusable question-bank groups, including MCQ, descriptive, and coding-oriented data structures.</li><li>The system shall allow examination assignment to selected students.</li><li>The system shall provide an examination screen with instructions, timer state, navigation, answer saving, and final submission.</li><li>The system shall record examination attempts, submitted answers, and relevant activity/monitoring data.</li></ol>
+<h2>3.3 Non-Functional Requirements</h2><table><tr><th>Category</th><th>Requirement</th></tr><tr><td>Security</td><td>Passwords are stored as hashes; authenticated requests use JWT-based cookies; protected APIs verify authentication and role/scope.</td></tr><tr><td>Reliability</td><td>Answer-saving and attempt-state handling should prevent avoidable data loss. Database backup and recovery procedures must be defined before production use.</td></tr><tr><td>Performance</td><td>Pages and API responses should remain responsive under the institution’s expected concurrent examination load. Final performance targets require load testing.</td></tr><tr><td>Usability</td><td>Role-specific dashboards and clear examination instructions should reduce the learning curve for users.</td></tr><tr><td>Maintainability</td><td>Frontend components, backend route modules, and SQL schema are kept in separate project areas.</td></tr><tr><td>Portability</td><td>The browser-based frontend supports current desktop browsers; Docker files are present for containerized deployment.</td></tr></table>
+<h2>3.4 Constraints and Assumptions</h2><p>The application requires a reachable MySQL database and a supported browser. Any Safe Exam Browser enforcement, email/SMS integration, production HTTPS setup, and formal accessibility/load certification must be configured and verified separately for the target deployment. These should not be claimed as completed without corresponding test evidence.</p>
+</section>
+
+<section class="page"><h1>CHAPTER 4: SYSTEM DESIGN</h1>
+<h2>4.1 System Perspective / Architecture</h2><p>ExamCraft follows a three-layer web architecture. The React single-page application renders the role-based user interface. It calls Express REST endpoints with credentialed requests. The Express backend validates requests, applies authentication and authorization middleware, and uses MySQL for durable storage. The system uses an institute and department scope in addition to user roles to reduce cross-organization data access.</p>
+<pre>Institute Admin / Department Admin / Student
+                │ Browser (React + Vite)
+                ▼
+        Express REST API (Node.js)
+                │ JWT cookie + authorization
+                ▼
+             MySQL Database</pre>
+<h2>4.2 Context Diagram (DFD)</h2><figure><img src="../doc/DFD/Context-Level%20DFD.png" alt="Context level DFD"><figcaption>Figure 4.1: Context-level data flow diagram of ExamCraft</figcaption></figure>
+<h2>4.3 Level-1 Data Flow Diagram</h2><figure><img src="../doc/DFD/Main%20System%20Processes.png" alt="Level 1 DFD"><figcaption>Figure 4.2: Main system processes</figcaption></figure>
+</section>
+
+<section class="page"><h1>CHAPTER 4: SYSTEM DESIGN (CONTINUED)</h1>
+<h2>4.4 Use Case Design</h2><p>The main actors are the Institute Administrator, Department Administrator/Teacher, and Student. Institute users manage departments and institute-level data. Department users manage students, examination definitions, assignments, question banks, and monitoring. Students interact with assigned examinations and their attempt state.</p>
+<figure><img src="../doc/DFD/diagram.png" alt="ExamCraft diagram"><figcaption>Figure 4.3: ExamCraft system design diagram</figcaption></figure>
+<h2>4.5 Database Design</h2><p>The MySQL schema is normalized around institutes, departments, and users. An examination belongs to an institute and department and has questions and candidate assignments. Attempts capture the student’s examination session, while student answers capture per-question submissions. The schema also includes question banks, coding submissions, notifications, audit logs, proctoring settings, and activity logs.</p>
+<figure><img src="../doc/ER/relation.png" alt="Entity relationship diagram"><figcaption>Figure 4.4: Entity relationship representation</figcaption></figure>
+<table class="small"><tr><th>Core Entity</th><th>Purpose</th></tr><tr><td>institutes, departments, users</td><td>Organization structure and role-bearing accounts</td></tr><tr><td>exams, questions, question_types</td><td>Examination definitions and question content</td></tr><tr><td>exam_assignments, exam_attempts, student_answers</td><td>Candidate allocation and attempt records</td></tr><tr><td>question_bank, question_bank_groups</td><td>Reusable assessment content</td></tr><tr><td>student_activity_logs, audit_logs</td><td>Operational and monitoring traceability</td></tr></table>
+<h2>4.6 Sequence / Activity Diagrams</h2><p><span class="placeholder">[Insert exported sequence and activity diagrams here. Recommended flows: (1) login and dashboard redirection, (2) create-and-assign examination, (3) start-save-submit examination. The provided reference format expects these diagrams; create them from the actual implemented flow before final submission.]</span></p>
+</section>
+
+<section class="page"><h1>CHAPTER 5: IMPLEMENTATION AND SCREENSHOTS</h1>
+<h2>5.1 Implementation Overview</h2><p>The frontend source is organized under <b>frontend/src</b> with role-oriented components for institute, department, student, and exam workspaces. HashRouter routes users to protected dashboards and examination pages. The backend registers dedicated route modules for authentication, institute management, departments, dashboards, examinations, question banks, user data, code execution, and student dashboard functionality. The SQL schema is located in <b>database/Examcraft_db_proto.sql</b>.</p>
+<h2>5.2 Important Backend Modules</h2><table><tr><th>Module</th><th>Responsibility</th></tr><tr><td>routes/auth.js and authMiddleware.js</td><td>Registration, login/verification flow, JWT cookie handling, and protected access.</td></tr><tr><td>routes/department.js</td><td>Department and student-related operations.</td></tr><tr><td>routes/exams.js</td><td>Exam creation, assignments, question content, attempts, answer handling, monitoring-related actions.</td></tr><tr><td>routes/questionBanks.js</td><td>Reusable question-bank management.</td></tr><tr><td>routes/run.js</td><td>Coding-question execution-related endpoint support.</td></tr></table>
+<h2>5.3 Screenshots</h2>
+<p><span class="placeholder">[Replace each box below with a clear screenshot from your running application. Add a caption under every image and remove this instruction before final PDF.]</span></p>
+<table><tr><td style="height:165pt;text-align:center;vertical-align:middle"><b>Screenshot 5.1 Placeholder</b><br>Institute Administrator Dashboard<br><span class="placeholder">[INSERT IMAGE]</span></td></tr><tr><td style="height:165pt;text-align:center;vertical-align:middle"><b>Screenshot 5.2 Placeholder</b><br>Department Dashboard / Create Examination Screen<br><span class="placeholder">[INSERT IMAGE]</span></td></tr><tr><td style="height:165pt;text-align:center;vertical-align:middle"><b>Screenshot 5.3 Placeholder</b><br>Student Dashboard / Examination Workspace<br><span class="placeholder">[INSERT IMAGE]</span></td></tr></table>
+</section>
+
+<section class="page"><h1>CHAPTER 6: SOFTWARE TESTING</h1>
+<h2>6.1 Testing Approach</h2><p>Testing should cover functional behavior, authorization boundaries, validation errors, and the critical examination workflow. The following are report-ready test cases; enter actual execution date, tester, and status only after running them on your configured environment. Attach Postman evidence or screenshots where required by the guide.</p>
+<table class="small"><tr><th>ID</th><th>Test Case</th><th>Expected Result</th><th>Actual Result / Status</th></tr><tr><td>TC-01</td><td>Login with valid institute credentials</td><td>Authenticated session is created and institute dashboard opens.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-02</td><td>Login with invalid password</td><td>Login is rejected with an appropriate error; no authenticated session is created.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-03</td><td>Department admin creates an exam</td><td>Valid exam data is saved within the user’s department scope.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-04</td><td>Assign students to an exam</td><td>Selected eligible students receive exam assignments.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-05</td><td>Student opens an assigned exam</td><td>Instructions and permitted exam workspace are displayed.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-06</td><td>Save an answer during an attempt</td><td>Answer state is persisted and is available on resume where supported.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-07</td><td>Submit exam</td><td>Attempt is marked submitted and subsequent state reflects completion.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr><tr><td>TC-08</td><td>Access another department’s resource</td><td>Authorization blocks cross-department access.</td><td><span class="placeholder">[PASS/FAIL + evidence]</span></td></tr></table>
+<h2>6.2 Test Evidence</h2><p><span class="placeholder">[Insert 2–4 screenshots of Postman/API responses, database record checks, or UI test outcomes. Do not fill “Pass” unless you personally ran the test.]</span></p>
+</section>
+
+<section class="page"><h1>CHAPTER 7: CONCLUSION</h1>
+<p>ExamCraft provides a structured foundation for online examination management in educational institutes. The project brings together institute administration, department-level exam authoring, student examination delivery, relational data storage, role-based authentication, and examination attempt records within one web application. The current implementation demonstrates the main workflows needed to manage examinations digitally and provides an extensible architecture for future institutional requirements.</p>
+<p>Successful production adoption requires environment-specific validation, including load testing, security review, backup/recovery testing, and examination policy approval. These activities will ensure that the application is ready for the organization’s actual scale and governance requirements.</p>
+</section>
+
+<section class="page"><h1>CHAPTER 8: FUTURE ENHANCEMENTS</h1><ol><li>Production-grade Safe Exam Browser integration and documented exam security policy.</li><li>Detailed analytics, downloadable result reports, and configurable grading workflows.</li><li>Email/SMS/push reminders and result notifications.</li><li>Accessibility audit and improved keyboard-only examination experience.</li><li>Automated unit, API, end-to-end, load, and security testing in CI/CD.</li><li>Role-based audit dashboards, stronger proctoring integrations, and incident review tools.</li><li>Enhanced question imports/exports and question-bank moderation workflow.</li></ol>
+</section>
+
+<section class="page"><h1>REFERENCES</h1><ol><li>React Documentation. <i>React</i>. https://react.dev/</li><li>Express Documentation. <i>Express — Node.js web framework</i>. https://expressjs.com/</li><li>MySQL Documentation. <i>MySQL 8.0 Reference Manual</i>. https://dev.mysql.com/doc/</li><li>Node.js Documentation. <i>Node.js</i>. https://nodejs.org/docs/</li><li>OWASP Foundation. <i>Authentication Cheat Sheet</i>. https://cheatsheetseries.owasp.org/</li><li>ExamCraft source repository: frontend, backend, database schema, and internal design documents.</li></ol>
+</section>
+
+<section class="page"><h1>APPENDIX A: USER MANUAL</h1><h2>A.1 Institute Administrator</h2><ol><li>Open the application and select the administrator login option.</li><li>Sign in with institute administrator credentials.</li><li>Use the institute dashboard to create/manage departments and review available institute information.</li></ol><h2>A.2 Department Administrator / Teacher</h2><ol><li>Sign in through the administrator login with the department role/account.</li><li>Open the Department Dashboard and add/manage student records.</li><li>Create an examination, add question content or select question-bank content, configure its settings, and assign students.</li><li>Use monitoring and exam list views to review the examination state.</li></ol><h2>A.3 Student</h2><ol><li>Open Student Login and sign in with assigned credentials.</li><li>On the Student Dashboard, locate an available examination.</li><li>Read instructions, start the exam, navigate questions, save/choose answers, and submit before time expires.</li></ol><div class="note"><b>Finalization note:</b> verify every label and navigation step against the deployed build; update this manual if your UI changes.</div></section>
+
+<section class="page"><h1>APPENDIX B: FINAL SUBMISSION CHECKLIST</h1><ul><li>Replace all <span class="placeholder">[PLACEHOLDERS]</span> with verified student, guide, college, and session details.</li><li>Insert official college logo on both title pages.</li><li>Obtain signatures only on printed approval/certificate pages as per department instructions.</li><li>Replace screenshot placeholders with application screenshots and numbered captions.</li><li>Insert required sequence/activity diagrams and update all figure/table numbering.</li><li>Run the stated test cases; replace each status placeholder with truthful evidence.</li><li>Update Table of Contents, List of Figures, and List of Tables automatically in Word.</li><li>Apply CSVTU report settings: A4, one-sided print, 1.25 inch left margin, 1 inch other margins, Times New Roman 11 pt, 1.5 line spacing, and page number at top right.</li><li>Obtain guide approval before printing and binding.</li></ul></section>
+</body></html>

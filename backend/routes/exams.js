@@ -502,10 +502,13 @@ router.post('/', authMiddleware, async (req, res) => {
   };
 
   let conn;
+  let transactionStarted = false;
 
   try {
     conn = await connectToMySQL();
     const examColumns = await getTableColumns(conn, 'exams');
+    await conn.beginTransaction();
+    transactionStarted = true;
     const endDatetime = requestedEndDatetime || getExamEndDatetime(startDatetime, requestedDuration);
     const insertColumns = ['institute_id', 'department_id', 'title', 'description', 'start_datetime', 'duration_minutes', 'total_marks', 'max_attempts', 'status', 'seb_required', 'seb_quit_password', 'instructions', 'created_by'];
     const insertValues = [
@@ -574,52 +577,25 @@ router.post('/', authMiddleware, async (req, res) => {
       await syncExamAssignments(conn, result.insertId, student_ids);
     }
 
-    await conn.execute(
-      `
-  INSERT INTO exam_proctoring_settings
-  (
-      exam_id,
-      block_copy_paste,
-      block_cut,
-      block_right_click,
-      block_devtools,
-      block_print,
-      block_text_selection,
-      allow_paste_in_coding,
-      detect_tab_switch,
-      detect_window_blur,
-      detect_fullscreen_exit,
-      inactivity_timeout_seconds,
-      max_idle_warnings,
-      auto_submit_on_violation,
-      track_mouse_movement,
-      track_keyboard_activity
-  )
-  VALUES
-  (
-      ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
-  )
-`,
-      [
-        result.insertId,
+    const settingsColumns = await getTableColumns(conn, 'exam_proctoring_settings');
+    const settingFields = [
+      'block_copy_paste', 'block_cut', 'block_right_click', 'block_devtools',
+      'block_print', 'block_text_selection', 'allow_paste_in_coding', 'detect_tab_switch',
+      'detect_window_blur', 'detect_fullscreen_exit', 'inactivity_timeout_seconds',
+      'max_idle_warnings', 'auto_submit_on_violation', 'track_mouse_movement',
+      'track_keyboard_activity',
+    ].filter((field) => settingsColumns.has(field));
 
-        examSecuritySettings.block_copy_paste,
-        examSecuritySettings.block_cut,
-        examSecuritySettings.block_right_click,
-        examSecuritySettings.block_devtools,
-        examSecuritySettings.block_print,
-        examSecuritySettings.block_text_selection,
-        examSecuritySettings.allow_paste_in_coding,
-        examSecuritySettings.detect_tab_switch,
-        examSecuritySettings.detect_window_blur,
-        examSecuritySettings.detect_fullscreen_exit,
-        examSecuritySettings.inactivity_timeout_seconds,
-        examSecuritySettings.max_idle_warnings,
-        examSecuritySettings.auto_submit_on_violation,
-        examSecuritySettings.track_mouse_movement,
-        examSecuritySettings.track_keyboard_activity,
-      ]
-    );
+    if (settingFields.length) {
+      await conn.execute(
+        `INSERT INTO exam_proctoring_settings (exam_id, ${settingFields.join(', ')})
+         VALUES (?, ${settingFields.map(() => '?').join(', ')})`,
+        [result.insertId, ...settingFields.map((field) => examSecuritySettings[field])]
+      );
+    }
+
+    await conn.commit();
+    transactionStarted = false;
 
     return res.status(201).json({
       message: 'Exam created successfully',
@@ -644,6 +620,13 @@ router.post('/', authMiddleware, async (req, res) => {
     });
   } catch (err) {
     console.error('Create exam error:', err);
+    if (conn && transactionStarted) {
+      try {
+        await conn.rollback();
+      } catch (rollbackError) {
+        console.error('Create exam rollback error:', rollbackError);
+      }
+    }
     return res.status(500).json({ message: 'Database error', error: err.message });
   } finally {
     if (conn) conn.release();
@@ -939,6 +922,11 @@ router.get('/:examId/instructions', authMiddleware, async (req, res) => {
       return res.status(403).json({ message: 'Student access is required' });
     }
 
+    const examColumns = await getTableColumns(conn, 'exams');
+    const endDatetime = examColumns.has('end_datetime')
+      ? 'COALESCE(e.end_datetime, DATE_ADD(e.start_datetime, INTERVAL e.duration_minutes MINUTE))'
+      : 'DATE_ADD(e.start_datetime, INTERVAL e.duration_minutes MINUTE)';
+
     const [rows] = await conn.execute(`
       SELECT
         e.exam_id,
@@ -948,7 +936,7 @@ router.get('/:examId/instructions', authMiddleware, async (req, res) => {
         duration_minutes,
         total_marks,
         start_datetime,
-        COALESCE(end_datetime, DATE_ADD(start_datetime, INTERVAL duration_minutes MINUTE)) AS end_datetime
+        ${endDatetime} AS end_datetime
       FROM exams e
       JOIN exam_assignments ea ON ea.exam_id = e.exam_id AND ea.student_id = ?
       WHERE e.exam_id = ?
