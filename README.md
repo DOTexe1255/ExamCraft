@@ -195,9 +195,8 @@ Authorization: Bearer <JWT_TOKEN>
 
 ### Backend (`/backend`)
 
-npm run dev # Start dev server (nodemon)
-npm start # Start production server
-npm test # Backend tests (if configured)
+node index.js # Start
+
 
 
 ### Frontend (`/frontend`)
