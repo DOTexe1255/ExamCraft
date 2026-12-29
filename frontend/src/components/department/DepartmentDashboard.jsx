@@ -6,6 +6,7 @@ import QuickActions from './QuickActions';
 import { requestJson } from '../../global/api';
 import { getStoredAuth } from '../../global/authStorage';
 import LiveMonitoring from './LiveMonitoring';
+import ResultsModule from './ResultsModule';
 
 const DepartmentDashboard = () => {
   const auth = getStoredAuth();
@@ -74,6 +75,7 @@ const DepartmentDashboard = () => {
             />
           </aside>
         </section>
+        <ResultsModule exams={exams} />
         <LiveMonitoring />
       </div>
     </main>

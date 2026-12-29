@@ -927,6 +927,50 @@ router.get('/:examId/report', authMiddleware, async (req, res) => {
   } catch (error) { return res.status(500).json({ message: 'Could not create exam report', error: error.message }); }
   finally { if (conn) conn.release(); }
 });
+router.get('/:examId/results', authMiddleware, async (req, res) => {
+  let conn;
+  try {
+    conn = await connectToMySQL();
+    const examId = Number(req.params.examId);
+    const [examRows] = await conn.execute(
+      'SELECT exam_id, department_id, title, status, total_marks FROM exams WHERE exam_id = ? AND institute_id = ?',
+      [examId, req.user.institute_id]
+    );
+    const exam = examRows[0];
+
+    if (!exam || (req.user.role === 'department' && Number(exam.department_id) !== Number(req.user.department_id))) {
+      return res.status(404).json({ message: 'Exam not found' });
+    }
+
+    if (exam.status !== 'completed') {
+      return res.status(409).json({ message: 'Results are available after the exam is completed' });
+    }
+
+    const [students] = await conn.execute(`
+      SELECT
+        u.user_id,
+        TRIM(CONCAT(COALESCE(u.first_name, ''), ' ', COALESCE(u.last_name, ''))) AS full_name,
+        u.email,
+        ea.started_at,
+        ea.completed_at,
+        ea.total_score,
+        COALESCE(ea.total_marks, ?) AS total_marks,
+        COALESCE(ea.is_submitted, 0) AS is_submitted
+      FROM exam_assignments ass
+      JOIN users u ON u.user_id = ass.student_id
+      LEFT JOIN exam_attempts ea ON ea.assignment_id = ass.assignment_id
+        AND ea.attempt_id = (SELECT MAX(latest.attempt_id) FROM exam_attempts latest WHERE latest.assignment_id = ass.assignment_id)
+      WHERE ass.exam_id = ?
+      ORDER BY u.first_name, u.last_name
+    `, [exam.total_marks, examId]);
+
+    return res.json({ exam, students });
+  } catch (error) {
+    return res.status(500).json({ message: 'Could not load exam results', error: error.message });
+  } finally {
+    if (conn) conn.release();
+  }
+});
 router.get('/:examId/instructions', authMiddleware, async (req, res) => {
   let conn;
 
